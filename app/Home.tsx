@@ -690,9 +690,6 @@ export default function Home({ features }: { features: Feature[] }) {
                   {k.title}
                 </h3>
                 <p className="max-w-[42ch] leading-relaxed">{k.body}</p>
-                <p className="mt-4 font-mono text-[13px] text-white/40">
-                  {t.since} {formatDate(k.date, lang)}
-                </p>
               </div>
               <ChatWindow snippet={k.snippet} />
             </div>
