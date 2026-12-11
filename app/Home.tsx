@@ -37,20 +37,10 @@ const GITHUB_URL = "https://github.com/leafyzito/leafyrino";
 const RELEASES_URL = `${GITHUB_URL}/releases`;
 const LURKR_URL = "https://lurkr.leafyzito.dev/?utm_source=leafyrino";
 const LANG_STORAGE_KEY = "leafyrino-lang";
-const NEW_FEATURE_DAYS = 60;
-const PAGE_LOADED_AT = Date.now();
 
 // Browser-only values: the server snapshot is used for SSR and hydration,
 // then React re-renders with the client snapshot
 const noopSubscribe = () => () => {};
-
-function useIsClient() {
-  return useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false
-  );
-}
 
 function usePreferredOs() {
   return useSyncExternalStore<DownloadOs | null | undefined>(
@@ -536,11 +526,9 @@ function FeatureText({ feature, lang }: { feature: Feature; lang: AppLang }) {
 function FeatureRow({
   feature,
   lang,
-  isNew,
 }: {
   feature: Feature;
   lang: AppLang;
-  isNew: boolean;
 }) {
   const tooltip = feature.tooltip?.[lang];
 
@@ -562,9 +550,7 @@ function FeatureRow({
       {feature.date && (
         <time
           dateTime={feature.date}
-          className={`shrink-0 font-mono text-xs leading-6 ${
-            isNew ? "text-leaf-300" : "text-white/35"
-          }`}
+          className="shrink-0 font-mono text-xs leading-6 text-white/35"
         >
           {formatDate(feature.date, lang)}
         </time>
@@ -615,7 +601,6 @@ export default function Home({ features }: { features: Feature[] }) {
   const detectedLang = useDetectedLang();
   const [chosenLang, setChosenLang] = useState<AppLang | null>(null);
   const lang = chosenLang ?? detectedLang;
-  const isClient = useIsClient();
   const suggestionsDialogRef = useRef<SuggestionsDialogHandle>(null);
   const t = translations[lang];
 
@@ -632,13 +617,6 @@ export default function Home({ features }: { features: Feature[] }) {
   };
 
   const openSuggestions = () => suggestionsDialogRef.current?.open();
-
-  // Client only, so the server render doesn't bake in its own build date
-  const isNew = (feature: Feature) =>
-    isClient &&
-    !!feature.date &&
-    PAGE_LOADED_AT - new Date(feature.date).getTime() <
-      NEW_FEATURE_DAYS * 86_400_000;
 
   return (
     <div className="min-h-screen font-sans text-white/70 antialiased">
@@ -727,12 +705,7 @@ export default function Home({ features }: { features: Feature[] }) {
           </h2>
           <ul className="grid gap-x-12 md:grid-cols-2">
             {features.map((feature, index) => (
-              <FeatureRow
-                key={index}
-                feature={feature}
-                lang={lang}
-                isNew={isNew(feature)}
-              />
+              <FeatureRow key={index} feature={feature} lang={lang} />
             ))}
           </ul>
         </section>
