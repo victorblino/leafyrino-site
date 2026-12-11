@@ -23,10 +23,6 @@ type Keyed = ChatMessage & { id: number };
 const keyed = (list: ChatMessage[]): Keyed[] =>
   list.map((m, id) => ({ ...m, id }));
 
-function dimmed(focus: ChatFeature | undefined, feature?: ChatFeature) {
-  return focus && feature && feature !== focus ? " is-dim" : "";
-}
-
 function Icon({ name, className = "cw-ico" }: { name: string; className?: string }) {
   return <img className={className} src={`/chat/i-${name}.svg`} alt="" />;
 }
@@ -47,8 +43,8 @@ function MessageText({ text }: { text: string }) {
   );
 }
 
-function Message({ m, focus }: { m: ChatMessage; focus?: ChatFeature }) {
-  const cls = `cw-msg${m.highlight ? " is-hl" : ""}${dimmed(focus, m.feature)}`;
+function Message({ m }: { m: ChatMessage }) {
+  const cls = `cw-msg${m.highlight ? " is-hl" : ""}`;
   const time = <span className="cw-ts">{m.time}</span>;
 
   if (m.kind === "blocked") {
@@ -94,10 +90,10 @@ function Message({ m, focus }: { m: ChatMessage; focus?: ChatFeature }) {
   );
 }
 
-function Tabs({ focus }: { focus?: ChatFeature }) {
+function Tabs() {
   return (
     <div className="cw-top">
-      <div className={`cw-tabs${dimmed(focus, "tabs")}`}>
+      <div className="cw-tabs">
         <div className="cw-tab is-sel">forsen + ludwig</div>
         <div className="cw-tab is-hl">nymn</div>
         <div className="cw-tab" style={{ "--tc": "#e9198b" } as React.CSSProperties}>
@@ -139,9 +135,9 @@ function SplitHeader({ title, youtube }: { title: string; youtube?: boolean }) {
   );
 }
 
-function PollBanner({ focus }: { focus?: ChatFeature }) {
+function PollBanner() {
   return (
-    <div className={`cw-banner${dimmed(focus, "poll")}`}>
+    <div className="cw-banner">
       <div className="cw-banner-head">
         <Icon name="poll-darkMode" className="cw-banner-ico" />
         <span className="cw-banner-label">Poll by forsen · 1m ago</span>
@@ -163,18 +159,16 @@ function PollBanner({ focus }: { focus?: ChatFeature }) {
 
 function Chat({
   messages,
-  focus,
   fixed = false,
 }: {
   messages: Keyed[];
-  focus?: ChatFeature;
   fixed?: boolean;
 }) {
   return (
     <div className={`cw-chat${fixed ? " is-fixed" : ""}`}>
       <div className="cw-msgs">
         {messages.map((m) => (
-          <Message key={m.id} m={m} focus={focus} />
+          <Message key={m.id} m={m} />
         ))}
       </div>
     </div>
@@ -260,15 +254,15 @@ export default function ChatWindow({
     const s = SNIPPETS[snippet];
     return (
       <div className={`cw cw-snip ${className}`} aria-hidden>
-        {s.tabs && <Tabs focus={snippet} />}
+        {s.tabs && <Tabs />}
         <div className="cw-splits">
           <section className="cw-split">
             <SplitHeader title="forsen (live)" />
-            {s.poll && <PollBanner focus={snippet} />}
+            {s.poll && <PollBanner />}
             {snippet === "color" ? (
-              <Chat messages={colorDemo} focus={snippet} fixed />
+              <Chat messages={colorDemo} fixed />
             ) : (
-              <Chat messages={keyed(s.messages)} focus={snippet} />
+              <Chat messages={keyed(s.messages)} />
             )}
           </section>
         </div>
