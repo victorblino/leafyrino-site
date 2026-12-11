@@ -68,7 +68,7 @@ export const translations = {
     keyFeatures: [
       { snippet: "youtube", date: "2026-08-11", title: "YouTube chat, next to Twitch", body: "Open a YouTube live chat as a split, in the same tab as your Twitch chats. Read only, so you watch both without switching windows." },
       { snippet: "poll", date: "2026-05-03", title: "Polls you can click", body: "Polls, predictions and pinned messages show up as banners at the top of the split. Vote from there." },
-      { snippet: "tabs", date: "2026-03-14", title: "Tabs that tell you where to look", body: "Give each tab its own color. When someone mentions you, the tab takes the color of that highlight." },
+      { snippet: "tabs", date: "2026-01-20", title: "Tabs that tell you where to look", body: "Give each tab its own color. When someone mentions you, the tab takes the color of that highlight." },
       { snippet: "color", date: "2026-11-13", title: "A new color every message", body: "Cycle your chat color after each message, in order or at random, from the colors you pick." },
       { snippet: "cmds", date: "2026-10-09", title: "Potatbotat and Supibot, built in", body: "Run their commands straight from the input box, with replies in chat like any other message." },
     ],
@@ -169,7 +169,7 @@ export const translations = {
     keyFeatures: [
       { snippet: "youtube", date: "2026-08-11", title: "Chat do YouTube do lado da Twitch", body: "Abra o chat de uma live do YouTube como um split, na mesma aba dos seus chats da Twitch. Só leitura, pra acompanhar os dois sem trocar de janela." },
       { snippet: "poll", date: "2026-05-03", title: "Enquetes que dá pra clicar", body: "Enquetes, palpites e mensagens fixadas aparecem como banners no topo do split. Vote por ali mesmo." },
-      { snippet: "tabs", date: "2026-03-14", title: "Abas que mostram onde olhar", body: "Dê uma cor pra cada aba. Quando alguém te menciona, a aba fica com a cor daquele destaque." },
+      { snippet: "tabs", date: "2026-01-20", title: "Abas que mostram onde olhar", body: "Dê uma cor pra cada aba. Quando alguém te menciona, a aba fica com a cor daquele destaque." },
       { snippet: "color", date: "2026-11-13", title: "Uma cor nova a cada mensagem", body: "Troque a cor do seu nome depois de cada mensagem, em ordem ou aleatória, entre as cores que você escolher." },
       { snippet: "cmds", date: "2026-10-09", title: "Potatbotat e Supibot integrados", body: "Rode os comandos deles direto da caixa de mensagem, com as respostas no chat como qualquer outra mensagem." },
     ],
