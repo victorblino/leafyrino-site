@@ -225,6 +225,9 @@ function DownloadHelp({ lang }: { lang: AppLang }) {
   );
 }
 
+const MENU_WIDTH = 256;
+const MENU_EDGE = 16;
+
 function DownloadMenu({
   group,
   lang,
@@ -242,15 +245,23 @@ function DownloadMenu({
 }) {
   const t = translations[lang];
   const ref = useRef<HTMLDetailsElement>(null);
+  const [shift, setShift] = useState(0);
   useDismissableDetails(ref);
 
   return (
     <details ref={ref} className="group/menu relative">
       <summary
         aria-label={t.moreOptionsAria[group.os]}
-        onClick={() => {
+        onClick={(event) => {
           if (!ref.current?.open) {
             trackEvent("download-menu-open", { os: group.os });
+            // Runs before the details element toggles: slide a left-aligned menu
+            // back inside the viewport so the page never scrolls sideways
+            if (align === "left") {
+              const { left } = event.currentTarget.getBoundingClientRect();
+              const overflow = left + MENU_WIDTH + MENU_EDGE - window.innerWidth;
+              setShift(Math.max(0, Math.min(overflow, left - MENU_EDGE)));
+            }
           }
         }}
         className={`cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden ${summaryClassName}`}
@@ -258,9 +269,13 @@ function DownloadMenu({
         {children}
       </summary>
       <ul
-        className={`absolute top-full z-30 mt-2 w-64 rounded-xl border border-white/10 bg-panel p-1.5 text-left shadow-2xl shadow-black/60 ${
+        className={`absolute top-full z-30 mt-2 rounded-xl border border-white/10 bg-panel p-1.5 text-left shadow-2xl shadow-black/60 ${
           align === "right" ? "right-0" : "left-0"
         }`}
+        style={{
+          width: MENU_WIDTH,
+          transform: shift ? `translateX(-${shift}px)` : undefined,
+        }}
       >
         {group.items.map((item) => (
           <li key={item.filename}>
