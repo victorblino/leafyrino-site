@@ -337,12 +337,13 @@
 }
 
 /* A snippet whose messages change keeps one height, so the page never shifts.
-   136px fits its three messages wrapped on a 300px-wide screen */
+   It always holds more messages than fit, and older ones fade out at the top */
 .cw-snip .cw-chat.is-fixed {
-  height: 136px;
+  height: 116px;
 }
 
 .cw-snip .is-fixed .cw-msgs {
   position: absolute;
   padding: 0 0 6px;
+  mask-image: linear-gradient(transparent, #000 24px);
 }
