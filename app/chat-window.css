@@ -20,7 +20,6 @@
   --cw-link: #4286f4;
   --cw-input: #242424;
   --cw-placeholder: #5d5555;
-  --cw-height: 460px;
 
   container-type: inline-size;
   overflow: hidden;
@@ -107,7 +106,8 @@
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 1px;
-  height: var(--cw-height);
+  /* Default lives here, not on .cw, so a --cw-height class on the window can override it */
+  height: var(--cw-height, 460px);
 }
 
 .cw-split {
