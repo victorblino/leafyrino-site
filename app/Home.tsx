@@ -70,7 +70,7 @@ function localeFor(lang: AppLang) {
   return lang === "pt" ? "pt-BR" : "en-US";
 }
 
-  // A date-only ISO string parses as UTC midnight, which is the previous day west of UTC
+// A date-only ISO string parses as UTC midnight, which is the previous day west of UTC
 function formatDate(date: Date | string, lang: AppLang) {
   return new Intl.DateTimeFormat(localeFor(lang), {
     year: "numeric",
