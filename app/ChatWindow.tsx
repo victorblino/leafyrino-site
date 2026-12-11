@@ -184,7 +184,8 @@ function Chat({
 const SNIPPETS: Record<Exclude<ChatFeature, "youtube">, { poll?: boolean; tabs?: boolean; messages: ChatMessage[] }> = {
   poll: { poll: true, messages: [TWITCH.rigged, TWITCH.voted] },
   tabs: { tabs: true, messages: [TWITCH.mention, TWITCH.both] },
-  color: { messages: [TWITCH.ping, TWITCH.rigged, TWITCH.voted, TWITCH.both] },
+  // only leafyzito's lines, so the first color of the cycle fits in the fixed box
+  color: { messages: [TWITCH.ping, TWITCH.voted, TWITCH.both] },
   cmds: { messages: [TWITCH.ping, TWITCH.potat, TWITCH.supi] },
 };
 
